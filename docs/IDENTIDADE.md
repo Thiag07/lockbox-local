@@ -21,6 +21,11 @@ sem fallback. Executar após o build frontend:
 cargo test --locked --release --manifest-path src-tauri/Cargo.toml
 ```
 
+`Cargo.lock` e `package-lock.json` ficam versionados; o CI usa `--locked` no Rust.
+Ao atualizar o Tauri, mantenha a versão menor de `tauri` alinhada à de
+`@tauri-apps/api`, e as versões dos plugins Rust/npm iguais, conforme a
+[documentação do Tauri](https://v2.tauri.app/develop/updating-dependencies/#sync-npm-packages-and-cargo-crates-versions).
+
 Não há opção na interface para voltar a compartilhar os dados. Essa separação
 não é irreversível: quem controlar o código e recompilá-lo pode mudar a identidade
 ou o caminho de armazenamento. Também não protege contra alterações externas

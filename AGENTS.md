@@ -9,3 +9,4 @@
 - Preserve encryption and export format compatibility with Lockbox Mobile. Use synthetic data for tests and never commit secrets.
 - Report checks that could not be run.
 - The Windows fork is named Lockbox Fork, with identifier `com.thiag07.lockboxfork`. Its database must use Tauri's `app_local_data_dir`, never the original `com.lockbox.local` profile or the working directory. Do not restore automatic migration from the original app. The original profile contains real user passwords; tests must use synthetic data only. See `docs/IDENTIDADE.md`.
+- Keep Cargo.lock committed. Native CI uses `--locked`; align Tauri Rust/npm minor versions and exact plugin versions when updating dependencies. Run the storage/identity tests with `cargo test --locked --release --manifest-path src-tauri/Cargo.toml` after the frontend build.
