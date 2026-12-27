@@ -18,7 +18,7 @@ verificam isolamento, persistência, preservação de arquivos antigos e falha
 sem fallback. Executar após o build frontend:
 
 ```powershell
-cargo test --release --manifest-path src-tauri/Cargo.toml
+cargo test --locked --release --manifest-path src-tauri/Cargo.toml
 ```
 
 Não há opção na interface para voltar a compartilhar os dados. Essa separação
