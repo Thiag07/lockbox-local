@@ -25,8 +25,13 @@ jobs:
         run: npm run build
       - name: Build Windows executable
         run: npm run tauri:build -- --no-bundle
+      - name: Package portable ZIP
+        shell: pwsh
+        run: ./scripts/package-portable.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: lockbox-windows
-          path: src-tauri/target/release/lockbox-local.exe
+          name: lockbox-windows-portable
+          path: |
+            artifacts/*.zip
+            artifacts/*.sha256
           if-no-files-found: error
