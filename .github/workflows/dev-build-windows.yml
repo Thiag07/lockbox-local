@@ -23,6 +23,8 @@ jobs:
         run: npm ci
       - name: Build frontend
         run: npm run build
+      - name: Test isolated application identity and storage
+        run: cargo test --release --manifest-path src-tauri/Cargo.toml
       - name: Build Windows executable
         run: npm run tauri:build -- --no-bundle
       - name: Package portable ZIP

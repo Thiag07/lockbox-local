@@ -10,6 +10,17 @@ use db::Database;
 use tauri::Manager;
 use tauri_plugin_dialog::DialogExt;
 
+const APP_IDENTIFIER: &str = "com.thiag07.lockboxfork";
+
+fn validate_app_identity(identifier: &str) -> Result<(), String> {
+    if identifier != APP_IDENTIFIER {
+        return Err(
+            "Unexpected application identity; refusing to open a shared data profile.".into(),
+        );
+    }
+    Ok(())
+}
+
 pub struct AppState {
     pub db: Mutex<Database>,
     pub master_password_hash: Mutex<Option<String>>,
@@ -47,8 +58,12 @@ fn main() {
         .setup(|app| {
             let app_version = app.package_info().version.to_string();
 
-            // Initialize database here to handle errors gracefully
-            match Database::new() {
+            // Keep the database and WebView profile under this fork's identity.
+            // Never fall back to the original app's data or the working directory.
+            let database = validate_app_identity(&app.config().identifier)
+                .and_then(|()| app.path().app_local_data_dir().map_err(|e| e.to_string()))
+                .and_then(|data_dir| Database::new(&data_dir));
+            match database {
                 Ok(db) => {
                     // Check if the database requires a newer version of the app
                     if let Ok(Some(min_version)) = db.get_setting("min_app_version") {
@@ -73,10 +88,10 @@ fn main() {
                     Ok(())
                 }
                 Err(e) => {
-                    // Show a native error dialog if migration/initialization fails
+                    // Stop instead of falling back to another application's data.
                     app.dialog()
-                        .message(&format!("Mise à jour bloquée.\n\nVeuillez fermer toutes les instances de l'application Lockbox avant de continuer.\n\nErreur: {}", e))
-                        .title("Action requise")
+                        .message(&format!("Unable to open Lockbox Fork data.\n\n{}", e))
+                        .title("Lockbox Fork")
                         .kind(tauri_plugin_dialog::MessageDialogKind::Error)
                         .blocking_show();
                     
@@ -108,4 +123,24 @@ fn main() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
+}
+
+#[cfg(test)]
+mod identity_tests {
+    use super::*;
+
+    #[test]
+    fn rejects_original_or_unknown_application_identity() {
+        assert!(validate_app_identity("com.lockbox.local").is_err());
+        assert!(validate_app_identity("another.application").is_err());
+        assert!(validate_app_identity(APP_IDENTIFIER).is_ok());
+    }
+
+    #[test]
+    fn configured_identity_uses_the_isolated_profile() {
+        let config: serde_json::Value =
+            serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+        assert!(validate_app_identity(config["identifier"].as_str().unwrap()).is_ok());
+        assert_eq!(config["productName"], "Lockbox Fork");
+    }
 }

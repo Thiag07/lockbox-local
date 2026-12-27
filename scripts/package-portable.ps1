@@ -16,10 +16,10 @@ if (-not (Test-Path -LiteralPath $ExecutablePath -PathType Leaf)) {
 }
 
 $version = (Get-Content -LiteralPath (Join-Path $projectRoot 'package.json') -Raw | ConvertFrom-Json).version
-$name = "Lockbox-Local-$version-windows-x64-portable"
+$name = "Lockbox-Fork-$version-windows-x64-portable"
 $packageDirectory = Join-Path $OutputDirectory $name
 New-Item -ItemType Directory -Path $packageDirectory -Force | Out-Null
-Copy-Item -LiteralPath $ExecutablePath -Destination (Join-Path $packageDirectory 'Lockbox Local.exe') -Force
+Copy-Item -LiteralPath $ExecutablePath -Destination (Join-Path $packageDirectory 'Lockbox Fork.exe') -Force
 Copy-Item -LiteralPath (Join-Path $projectRoot 'LICENSE') -Destination (Join-Path $packageDirectory 'LICENSE.txt') -Force
 Copy-Item -LiteralPath (Join-Path $projectRoot 'docs/PORTATIL.txt') -Destination (Join-Path $packageDirectory 'LEIA-ME.txt') -Force
 

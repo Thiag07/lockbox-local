@@ -66,10 +66,10 @@ export const Header: React.FC<HeaderProps> = ({ onCreateClick, onAboutClick, onD
         {/* Logo */}
         <div className="flex items-center gap-3 shrink-0">
           <div className="h-12 w-12 bg-primary-100 dark:bg-primary-900/30 rounded-xl overflow-hidden">
-            <img src="/lockbox-logo.png" alt="Lockbox Local logo" className="h-full w-full object-cover" />
+            <img src="/lockbox-logo.png" alt="Lockbox Fork logo" className="h-full w-full object-cover" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">Lockbox Local</h1>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">Lockbox Fork</h1>
             <div className="flex items-center gap-2">
               <p className="text-xs text-gray-500 dark:text-gray-400">{t('header.subtitle')}</p>
               <button

@@ -8,3 +8,4 @@
 - The development workflow uploads an executable without publishing a release.
 - Preserve encryption and export format compatibility with Lockbox Mobile. Use synthetic data for tests and never commit secrets.
 - Report checks that could not be run.
+- The Windows fork is named Lockbox Fork, with identifier `com.thiag07.lockboxfork`. Its database must use Tauri's `app_local_data_dir`, never the original `com.lockbox.local` profile or the working directory. Do not restore automatic migration from the original app. The original profile contains real user passwords; tests must use synthetic data only. See `docs/IDENTIDADE.md`.
