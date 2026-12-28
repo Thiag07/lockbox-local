@@ -31,7 +31,7 @@ export const translations = {
       passwordWarning: "It cannot be recovered if you forget it.",
       confirmModalTitle: "Save your master password!",
       confirmModalBody:
-        "This password is the only key to your data.",
+        "This password is the only key to your data. You will also need it to import your lockboxes on another device (mobile, new PC…).",
       confirmModalCheckbox: "I have saved my password in a safe place",
       confirmModalButton: "Continue",
     },
@@ -456,7 +456,7 @@ export const translations = {
       passwordWarning: "Il ne peut pas être récupéré si vous l'oubliez.",
       confirmModalTitle: "Sauvegardez votre mot de passe maître !",
       confirmModalBody:
-        "Ce mot de passe est la seule clé d'accès à vos données.",
+        "Ce mot de passe est la seule clé d'accès à vos données. Vous en aurez également besoin pour importer vos lockboxes sur un autre appareil (mobile, nouveau PC…).",
       confirmModalCheckbox: "J'ai bien noté mon mot de passe en lieu sûr",
       confirmModalButton: "Continuer",
     },

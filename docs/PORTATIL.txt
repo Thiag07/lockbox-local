@@ -1,20 +1,12 @@
-LOCKBOX FORK - WINDOWS X64 - VERSAO PORTATIL DE TESTE
+LOCKBOX LOCAL ORIGINAL - RECOMPILADO PARA EXECUCAO PORTATIL
 
-1. Extraia todo o ZIP para uma pasta do seu usuario, por exemplo Documentos.
-2. Abra a pasta extraida e execute "Lockbox Fork.exe".
-3. Nao e necessario executar como administrador nem usar um instalador MSI.
-
-Esta versao precisa do Microsoft Edge WebView2 Runtime instalado no Windows.
-O computador usado nesta configuracao ja tem esse componente.
-
-"Portatil" aqui significa executar sem instalacao. Os cofres e configuracoes
-continuam no perfil do usuario do Windows; nao ficam junto do executavel.
-Pasta exclusiva: %LOCALAPPDATA%\com.thiag07.lockboxfork
-Este fork comeca vazio e pede sua propria senha mestra. Nao copia, migra nem
-compartilha os cofres do Lockbox Local original. As senhas originais continuam
-na pasta de dados do aplicativo original.
-
-Mover ou apagar a pasta do executavel nao remove esses dados. Copias desta
-mesma versao do fork usam o mesmo perfil do fork, separado do original.
-
-Importacao e exportacao nao estao disponiveis na interface desta versao.
+Abra Lockbox Local Original Recompilado.exe sem administrador.
+Requer WebView2 Runtime ja instalado neste computador.
+Codigo original 2.7.3, com importar/exportar preservados.
+Identificador com.lockbox.local e pasta de dados do original mantidos.
+Usa os mesmos cofres, senha mestra e configuracoes do original neste Windows.
+Alteracoes aqui afetam o mesmo banco utilizado pelo original.
+Evite executar as duas copias simultaneamente.
+Os dados continuam em %LOCALAPPDATA%\com.lockbox.local, fora deste ZIP.
+Copiar este pacote para outro computador nao leva os cofres.
+Nenhum dado pessoal foi incorporado ao executavel ou ao ZIP.

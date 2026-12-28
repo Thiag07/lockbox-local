@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Lockbox Fork",
+  "productName": "Lockbox Local Original Portable",
   "version": "2.7.3",
-  "identifier": "com.thiag07.lockboxfork",
+  "identifier": "com.lockbox.local",
   "build": {
     "beforeDevCommand": "npm run dev",
     "beforeBuildCommand": "npm run build",
@@ -14,7 +14,7 @@
       {
         "fullscreen": false,
         "resizable": true,
-        "title": "Lockbox Fork",
+        "title": "Lockbox Local Original Portable",
         "width": 1200,
         "height": 700,
         "minWidth": 800,

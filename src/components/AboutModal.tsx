@@ -84,13 +84,13 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           <div className="h-14 w-14 bg-primary-100 dark:bg-primary-900/30 rounded-xl overflow-hidden">
             <img
               src="/lockbox-logo.png"
-              alt="Lockbox Fork logo"
+              alt="Lockbox Local logo"
               className="h-full w-full object-cover"
             />
           </div>
           <div>
             <h3 className="font-bold text-gray-900 dark:text-white text-lg">
-              Lockbox Fork
+              Lockbox Local
             </h3>
             <p className="text-sm text-gray-500 dark:text-gray-400">
               {t("about.version")} {APP_VERSION}

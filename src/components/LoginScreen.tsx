@@ -90,10 +90,10 @@ export const LoginScreen: React.FC = () => {
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
           <div className="h-20 w-20 bg-primary-100 dark:bg-primary-900/30 rounded-2xl mb-4 overflow-hidden">
-            <img src="/lockbox-logo.png" alt="Lockbox Fork logo" className="h-full w-full object-cover" />
+            <img src="/lockbox-logo.png" alt="Lockbox Local logo" className="h-full w-full object-cover" />
           </div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-            Lockbox Fork
+            Lockbox Local
           </h1>
           <p className="text-gray-500 dark:text-gray-400 text-center mt-2">
             {isMasterPasswordSet

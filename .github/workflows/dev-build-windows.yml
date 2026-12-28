@@ -1,4 +1,4 @@
-name: Windows development build
+name: Windows original portable rebuild
 
 on:
   workflow_dispatch:
@@ -23,7 +23,7 @@ jobs:
         run: npm ci
       - name: Build frontend
         run: npm run build
-      - name: Test isolated application identity and storage
+      - name: Test original application
         run: cargo test --locked --release --manifest-path src-tauri/Cargo.toml
       - name: Build Windows executable
         run: npm run tauri:build -- --no-bundle -- --locked
@@ -32,7 +32,7 @@ jobs:
         run: ./scripts/package-portable.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: lockbox-windows-portable
+          name: lockbox-original-portable-rebuilt
           path: |
             artifacts/*.zip
             artifacts/*.sha256
